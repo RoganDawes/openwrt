@@ -78,4 +78,35 @@ define Device/olinuxino_micro
 endef
 TARGET_DEVICES += olinuxino_micro
 
+define Device/wink_hub_v1
+  DEVICE_VENDOR := Wink
+  DEVICE_MODEL := Hub v1
+  DEVICE_PACKAGES := kmod-brcmfmac kmod-mmc cypress-firmware-4334-sdio ubi-utils wpad-basic-mbedtls
+  DEVICE_DTS := imx28-wink-hub-v1
+  CONFIG_TARGET_PER_DEVICE_ROOTFS := y
+  FEATURES += ramdisk nand ubifs
+  SUBPAGESIZE := 256
+  PAGESIZE := 512
+  BLOCKSIZE := 16k
+  DEVICE_DTC_FLAGS := --space 32768
+  IMAGE_SIZE := 27392k
+  IMAGES := sysupgrade.bin factory.img
+  KERNEL_NAME := zImage
+  KERNEL_SIZE := 4096k
+  KERNEL_LOADADDR := 0x40008000
+  KERNEL := kernel-bin | append-dtb | uImage none
+  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+  IMAGE/factory.img := append-kernel | pad-to $$$$(KERNEL_SIZE) | append-ubi
+  UBINIZE_OPTS := -E 5
+  DEVICE_COMPAT_VERSION := 2.0
+endef
+TARGET_DEVICES += wink_hub_v1
+
+define Image/Build
+	$(call Image/Build/$(1),$(1))
+	$(call Image/Build/Profile/$(PROFILE),$(1),$(IMG_PREFIX)-$(PROFILE)-sdcard.img)
+	dd if=$(KDIR)/root.$(1) of=$(BIN_DIR)/$(IMG_PREFIX)-root.$(1) bs=128k conv=sync
+	$(call Image/Gzip,$(BIN_DIR)/$(IMG_PREFIX)-root.$(1))
+endef
+
 $(eval $(call BuildImage))

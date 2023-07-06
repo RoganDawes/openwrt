@@ -1,0 +1,41 @@
+From b5554f5f53076985795a716a5208f58c1242de2d Mon Sep 17 00:00:00 2001
+From: Fabio Estevam <festevam@gmail.com>
+Date: Fri, 23 Jun 2023 09:11:49 -0300
+Subject: [PATCH 1/2] ARM: dts: imx28: Add alternate DUART pinmuxing
+
+MX28_PAD_I2C0_SCL and MX28_PAD_I2C0_SDA can be used as DUART pins.
+
+Add such muxing possibility.
+
+This muxing is used on the imx28 wink hub v1 board.
+
+Signed-off-by: Fabio Estevam <festevam@gmail.com>
+---
+ arch/arm/boot/dts/imx28.dtsi | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/arch/arm/boot/dts/imx28.dtsi b/arch/arm/boot/dts/imx28.dtsi
+index 291917b13834..24cd60cf5d4b 100644
+--- a/arch/arm/boot/dts/imx28.dtsi
++++ b/arch/arm/boot/dts/imx28.dtsi
+@@ -250,6 +250,17 @@ MX28_PAD_I2C0_SDA__DUART_TX
+ 					fsl,pull-up = <MXS_PULL_DISABLE>;
+ 				};
+ 
++				duart_pins_c: duart@2 {
++					reg = <2>;
++					fsl,pinmux-ids = <
++						MX28_PAD_I2C0_SCL__DUART_RX
++						MX28_PAD_I2C0_SDA__DUART_TX
++					>;
++					fsl,drive-strength = <MXS_DRIVE_8mA>;
++					fsl,voltage = <MXS_VOLTAGE_HIGH>;
++					fsl,pull-up = <MXS_PULL_DISABLE>;
++				};
++
+ 				duart_4pins_a: duart-4pins@0 {
+ 					reg = <0>;
+ 					fsl,pinmux-ids = <
+-- 
+2.34.1
+
