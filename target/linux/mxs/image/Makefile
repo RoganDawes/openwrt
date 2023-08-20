@@ -81,7 +81,7 @@ TARGET_DEVICES += olinuxino_micro
 define Device/wink_hub_v1
   DEVICE_VENDOR := Wink
   DEVICE_MODEL := Hub v1
-  DEVICE_PACKAGES := kmod-brcmfmac kmod-mmc cypress-firmware-4334-sdio ubi-utils wpad-basic-mbedtls
+  DEVICE_PACKAGES := kmod-usb-chipidea2 kmod-brcmfmac kmod-mmc cypress-firmware-4334-sdio ubi-utils wpad-basic-mbedtls brcmfmac-firmware-4334-sdio cypress-nvram-4334-sdio
   DEVICE_DTS := imx28-wink-hub-v1
   CONFIG_TARGET_PER_DEVICE_ROOTFS := y
   FEATURES += ramdisk nand ubifs
@@ -95,8 +95,9 @@ define Device/wink_hub_v1
   KERNEL_SIZE := 4096k
   KERNEL_LOADADDR := 0x40008000
   KERNEL := kernel-bin | append-dtb | uImage none
+  KERNEL_UBIFS_OPTS = -m $$(PAGESIZE) -e 124KiB -c $$(PAGESIZE) -x none
   IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
-  IMAGE/factory.img := append-kernel | pad-to $$$$(KERNEL_SIZE) | append-ubi
+#  IMAGE/factory.img := append-kernel | pad-to $$$$(KERNEL_SIZE) | append-ubi
   UBINIZE_OPTS := -E 5
   DEVICE_COMPAT_VERSION := 2.0
 endef

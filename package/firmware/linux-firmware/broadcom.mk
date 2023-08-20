@@ -1,3 +1,12 @@
+Package/brcmfmac-firmware-4334-sdio = $(call Package/firmware-default,Broadcom 4334 FullMAC SDIO firmware)
+define Package/brcmfmac-firmware-4334-sdio/install
+	$(INSTALL_DIR) $(1)/lib/firmware/brcm
+	$(INSTALL_DATA) \
+		$(PKG_BUILD_DIR)/brcm/brcmfmac4334-sdio.bin \
+		$(1)/lib/firmware/brcm/
+endef
+$(eval $(call BuildPackage,brcmfmac-firmware-4334-sdio))
+
 Package/brcmfmac-firmware-4339-sdio = $(call Package/firmware-default,Broadcom 4339 FullMAC SDIO firmware)
 define Package/brcmfmac-firmware-4339-sdio/install
 	$(INSTALL_DIR) $(1)/lib/firmware/cypress
