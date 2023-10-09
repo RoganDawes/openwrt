@@ -1,0 +1,32 @@
+From b85d2f1071359cafbd20f0658496e7ce06651f00 Mon Sep 17 00:00:00 2001
+From: Fabio Estevam <festevam@gmail.com>
+Date: Fri, 22 Sep 2023 16:22:38 -0300
+Subject: [PATCH 16/18] ARM: dts: imx28-wink-hub-v1: Enable usbphy0
+
+To have usb0 functional, it is also needed to have its PHY enabled.
+
+Enable it so that USB can work by default.
+
+Signed-off-by: Fabio Estevam <festevam@gmail.com>
+---
+ arch/arm/boot/dts/imx28-wink-hub-v1.dts | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/arch/arm/boot/dts/imx28-wink-hub-v1.dts b/arch/arm/boot/dts/imx28-wink-hub-v1.dts
+index 2ba6fce033bd..a5e39c8624c2 100644
+--- a/arch/arm/boot/dts/imx28-wink-hub-v1.dts
++++ b/arch/arm/boot/dts/imx28-wink-hub-v1.dts
+@@ -156,6 +156,10 @@ &usb0 {
+ 	status = "okay";
+ };
+ 
++usbphy0  {
++	status = "okay";
++};
++
+ &pinctrl {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&hog_pins_a>;
+-- 
+2.34.1
+

@@ -7,7 +7,7 @@ include $(TOPDIR)/rules.mk
 ARCH:=arm
 BOARD:=mxs
 BOARDNAME:=Freescale i.MX23/i.MX28
-FEATURES:=ext4 rtc usb gpio nand ubifs ramdisk kmod-usb-chipidea2
+FEATURES:=ext4 rtc usb usbgadget gpio nand ubifs ramdisk
 CPU_TYPE:=arm926ej-s
 SUBTARGETS:=generic
 

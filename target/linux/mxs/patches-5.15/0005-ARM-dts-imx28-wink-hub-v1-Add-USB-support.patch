@@ -1,0 +1,33 @@
+From 04510fa51e5b6832089008a2e14be921f3701f11 Mon Sep 17 00:00:00 2001
+From: Fabio Estevam <festevam@gmail.com>
+Date: Thu, 7 Sep 2023 18:25:24 -0300
+Subject: [PATCH 05/18] ARM: dts: imx28-wink-hub-v1: Add USB support
+
+USB0 works in USB device mode.
+
+Add support for it.
+
+Signed-off-by: Fabio Estevam <festevam@gmail.com>
+---
+ arch/arm/boot/dts/imx28-wink-hub-v1.dts | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/arch/arm/boot/dts/imx28-wink-hub-v1.dts b/arch/arm/boot/dts/imx28-wink-hub-v1.dts
+index 26cfd85f82da..ab1b2dcedfcd 100644
+--- a/arch/arm/boot/dts/imx28-wink-hub-v1.dts
++++ b/arch/arm/boot/dts/imx28-wink-hub-v1.dts
+@@ -109,6 +109,11 @@ &ssp0 {
+ 	status = "okay";
+ };
+ 
++&usb0 {
++	dr_mode = "peripheral";
++	status = "okay";
++};
++
+ &pinctrl {
+ 	gpmi_pins_extra: gpmi-pins-extra@0 {
+ 		reg = <0>;
+-- 
+2.34.1
+

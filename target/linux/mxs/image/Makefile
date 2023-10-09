@@ -8,6 +8,8 @@ include $(INCLUDE_DIR)/image.mk
 FAT32_BLOCK_SIZE=1024
 FAT32_BLOCKS=$(shell echo $$(($(CONFIG_MXS_SD_BOOT_PARTSIZE)*1024*1024/$(FAT32_BLOCK_SIZE))))
 
+UBIFS_OPTS := -m 2048 -e 124KiB -c 4096
+
 KERNEL_LOADADDR:=0x40008000
 
 define Build/mxs-sdcard-ext4-ext4
@@ -87,17 +89,18 @@ define Device/wink_hub_v1
   DEVICE_DTS := imx28-wink-hub-v1
   CONFIG_TARGET_PER_DEVICE_ROOTFS := y
   FEATURES += ramdisk nand
-  SUBPAGESIZE := 256
-  PAGESIZE := 512
-  BLOCKSIZE := 16k
 #  DEVICE_DTC_FLAGS := --space 32768
   IMAGE_SIZE := 27392k
-  IMAGES := sysupgrade.bin
+  IMAGES := kernel.bin sysupgrade.bin nand.ubi
   KERNEL_NAME := zImage
   KERNEL_SIZE := 4096k
   KERNEL_LOADADDR := 0x40008000
-  KERNEL := kernel-bin | append-dtb | uImage none
+  # IMAGE/kernel.bin := kernel-bin | uImage none
+  # IMAGE/kernel.bin := kernel-bin | append-dtb | uImage none
   IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
+  PAGESIZE := 2048
+  BLOCKSIZE := 128k
+  IMAGE/nand.ubi := append-ubi
   DEVICE_COMPAT_VERSION := 2.0
 endef
 TARGET_DEVICES += wink_hub_v1

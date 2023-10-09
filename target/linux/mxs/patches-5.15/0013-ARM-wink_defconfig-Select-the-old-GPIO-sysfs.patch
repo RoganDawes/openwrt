@@ -1,0 +1,57 @@
+From 1bde2262ccf5cf520cf33c17ed736a8052c53a17 Mon Sep 17 00:00:00 2001
+From: Fabio Estevam <festevam@gmail.com>
+Date: Tue, 19 Sep 2023 15:24:59 -0300
+Subject: [PATCH 13/18] ARM: wink_defconfig: Select the old GPIO sysfs
+
+For bringup purposes, select the old GPIO sysfs.
+
+Signed-off-by: Fabio Estevam <festevam@gmail.com>
+---
+ arch/arm/configs/wink_defconfig | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm/configs/wink_defconfig b/arch/arm/configs/wink_defconfig
+index 07e9d313964a..fc177ec1f5bb 100644
+--- a/arch/arm/configs/wink_defconfig
++++ b/arch/arm/configs/wink_defconfig
+@@ -9,11 +9,13 @@ CONFIG_TASK_IO_ACCOUNTING=y
+ CONFIG_IKCONFIG=y
+ CONFIG_IKCONFIG_PROC=y
+ CONFIG_CGROUPS=y
++CONFIG_NAMESPACES=y
+ # CONFIG_UTS_NS is not set
+ # CONFIG_IPC_NS is not set
+ # CONFIG_PID_NS is not set
+ # CONFIG_NET_NS is not set
+ CONFIG_BLK_DEV_INITRD=y
++CONFIG_EXPERT=y
+ CONFIG_PERF_EVENTS=y
+ # CONFIG_ARCH_MULTI_V7 is not set
+ CONFIG_ARCH_MXS=y
+@@ -103,6 +105,7 @@ CONFIG_SPI_MEM=y
+ CONFIG_SPI_GPIO=m
+ CONFIG_SPI_MXS=y
+ CONFIG_PTP_1588_CLOCK=y
++CONFIG_GPIO_SYSFS=y
+ # CONFIG_HWMON is not set
+ CONFIG_WATCHDOG=y
+ CONFIG_STMP3XXX_RTC_WATCHDOG=y
+@@ -116,6 +119,7 @@ CONFIG_FB=y
+ CONFIG_FB_MODE_HELPERS=y
+ CONFIG_LCD_CLASS_DEVICE=y
+ CONFIG_BACKLIGHT_CLASS_DEVICE=y
++CONFIG_FRAMEBUFFER_CONSOLE=y
+ CONFIG_LOGO=y
+ # CONFIG_USB_SUPPORT is not set
+ CONFIG_MMC=y
+@@ -169,7 +173,6 @@ CONFIG_CRC_ITU_T=m
+ CONFIG_CRC7=m
+ CONFIG_FONTS=y
+ CONFIG_PRINTK_TIME=y
+-CONFIG_DEBUG_KERNEL=y
+ CONFIG_DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT=y
+ CONFIG_FRAME_WARN=2048
+ CONFIG_MAGIC_SYSRQ=y
+-- 
+2.34.1
+

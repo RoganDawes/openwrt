@@ -1,0 +1,80 @@
+From 0ef3bb593d00b24af73da78e44976aca5db3315b Mon Sep 17 00:00:00 2001
+From: Fabio Estevam <festevam@gmail.com>
+Date: Wed, 6 Sep 2023 13:58:23 -0300
+Subject: [PATCH 04/18] ARM: dts: imx28-wink-hub-v1: Add support for the AUART
+ ports
+
+The imx28-wink-hub-v1 board has 5 AUART ports.
+
+Add support for them.
+
+Signed-off-by: Fabio Estevam <festevam@gmail.com>
+---
+ arch/arm/boot/dts/imx28-wink-hub-v1.dts | 46 +++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+
+diff --git a/arch/arm/boot/dts/imx28-wink-hub-v1.dts b/arch/arm/boot/dts/imx28-wink-hub-v1.dts
+index 270832baa424..26cfd85f82da 100644
+--- a/arch/arm/boot/dts/imx28-wink-hub-v1.dts
++++ b/arch/arm/boot/dts/imx28-wink-hub-v1.dts
+@@ -25,6 +25,38 @@ reg_wifi: regulator-wifi {
+ 	};
+ };
+ 
++&auart0 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&auart0_pins_a>;
++	uart-has-rtscts;
++	status = "okay";
++};
++
++&auart1 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&auart1_2pins_a>;
++	status = "okay";
++};
++
++&auart2 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&auart2_2pins_a>;
++	status = "okay";
++};
++
++&auart3 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&auart3_2pins_a>;
++	status = "okay";
++};
++
++&auart4 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&auart4_pins>;
++	uart-has-rtscts;
++	status = "okay";
++};
++
+ &duart {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&duart_pins_c>;
+@@ -98,4 +130,18 @@ MX28_PAD_LCD_D13__GPIO_1_13
+ 		fsl,voltage = <MXS_VOLTAGE_HIGH>;
+ 		fsl,pull-up = <MXS_PULL_DISABLE>;
+ 	};
++
++
++	auart4_pins: auart4@2 {
++		reg = <2>;
++		fsl,pinmux-ids = <
++			MX28_PAD_SAIF0_BITCLK__AUART4_RX
++			MX28_PAD_SAIF0_SDATA0__AUART4_TX
++			MX28_PAD_SAIF0_MCLK__AUART4_CTS
++			MX28_PAD_SAIF0_LRCLK__AUART4_RTS
++		>;
++		fsl,drive-strength = <MXS_DRIVE_4mA>;
++		fsl,voltage = <MXS_VOLTAGE_HIGH>;
++		fsl,pull-up = <MXS_PULL_DISABLE>;
++	};
+ };
+-- 
+2.34.1
+

@@ -1,0 +1,37 @@
+From 7e67972bd0c932dae5496246b5875df8b9bf0d1d Mon Sep 17 00:00:00 2001
+From: Fabio Estevam <festevam@gmail.com>
+Date: Tue, 19 Sep 2023 16:00:28 -0300
+Subject: [PATCH 14/18] ARM: wink_defconfig: Select USB options
+
+Select USB options, so that USB gadget can work by default.
+
+Signed-off-by: Fabio Estevam <festevam@gmail.com>
+---
+ arch/arm/configs/wink_defconfig | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm/configs/wink_defconfig b/arch/arm/configs/wink_defconfig
+index fc177ec1f5bb..13b7a1787f58 100644
+--- a/arch/arm/configs/wink_defconfig
++++ b/arch/arm/configs/wink_defconfig
+@@ -121,7 +121,16 @@ CONFIG_LCD_CLASS_DEVICE=y
+ CONFIG_BACKLIGHT_CLASS_DEVICE=y
+ CONFIG_FRAMEBUFFER_CONSOLE=y
+ CONFIG_LOGO=y
+-# CONFIG_USB_SUPPORT is not set
++CONFIG_USB=y
++CONFIG_USB_EHCI_HCD=y
++CONFIG_USB_STORAGE=y
++CONFIG_USB_CHIPIDEA=y
++CONFIG_USB_CHIPIDEA_UDC=y
++CONFIG_USB_CHIPIDEA_HOST=y
++CONFIG_USB_MXS_PHY=y
++CONFIG_USB_GADGET=y
++CONFIG_USB_ETH=m
++CONFIG_USB_MASS_STORAGE=m
+ CONFIG_MMC=y
+ CONFIG_MMC_MXS=y
+ CONFIG_NEW_LEDS=y
+-- 
+2.34.1
+

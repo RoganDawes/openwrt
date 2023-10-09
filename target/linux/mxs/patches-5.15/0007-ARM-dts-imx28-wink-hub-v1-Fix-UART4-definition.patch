@@ -1,0 +1,75 @@
+From 469a0c92264ef5ba9d573304e32c4b6b701d6be7 Mon Sep 17 00:00:00 2001
+From: Fabio Estevam <festevam@gmail.com>
+Date: Mon, 18 Sep 2023 15:00:32 -0300
+Subject: [PATCH 07/18] ARM: dts: imx28-wink-hub-v1: Fix UART4 definition
+
+Fix the UART4 definition to get rid of the following error:
+
+imx28-pinctrl 80018000.pinctrl: invalid group "auart4.2" for function "auart4"
+
+Signed-off-by: Fabio Estevam <festevam@gmail.com>
+---
+ arch/arm/boot/dts/imx28-wink-hub-v1.dts | 16 +---------------
+ arch/arm/boot/dts/imx28.dtsi            | 14 ++++++++++++++
+ 2 files changed, 15 insertions(+), 15 deletions(-)
+
+diff --git a/arch/arm/boot/dts/imx28-wink-hub-v1.dts b/arch/arm/boot/dts/imx28-wink-hub-v1.dts
+index fe542796f5c6..b9e9e91356c7 100644
+--- a/arch/arm/boot/dts/imx28-wink-hub-v1.dts
++++ b/arch/arm/boot/dts/imx28-wink-hub-v1.dts
+@@ -52,7 +52,7 @@ &auart3 {
+ 
+ &auart4 {
+ 	pinctrl-names = "default";
+-	pinctrl-0 = <&auart4_pins>;
++	pinctrl-0 = <&auart4_pins_a>;
+ 	uart-has-rtscts;
+ 	status = "okay";
+ };
+@@ -149,18 +149,4 @@ MX28_PAD_LCD_D13__GPIO_1_13
+ 		fsl,voltage = <MXS_VOLTAGE_HIGH>;
+ 		fsl,pull-up = <MXS_PULL_DISABLE>;
+ 	};
+-
+-
+-	auart4_pins: auart4@2 {
+-		reg = <2>;
+-		fsl,pinmux-ids = <
+-			MX28_PAD_SAIF0_BITCLK__AUART4_RX
+-			MX28_PAD_SAIF0_SDATA0__AUART4_TX
+-			MX28_PAD_SAIF0_MCLK__AUART4_CTS
+-			MX28_PAD_SAIF0_LRCLK__AUART4_RTS
+-		>;
+-		fsl,drive-strength = <MXS_DRIVE_4mA>;
+-		fsl,voltage = <MXS_VOLTAGE_HIGH>;
+-		fsl,pull-up = <MXS_PULL_DISABLE>;
+-	};
+ };
+diff --git a/arch/arm/boot/dts/imx28.dtsi b/arch/arm/boot/dts/imx28.dtsi
+index 291917b13834..78d61e900dc7 100644
+--- a/arch/arm/boot/dts/imx28.dtsi
++++ b/arch/arm/boot/dts/imx28.dtsi
+@@ -415,6 +415,20 @@ MX28_PAD_AUART3_TX__AUART3_TX
+ 					fsl,pull-up = <MXS_PULL_DISABLE>;
+ 				};
+ 
++				auart4_pins_a: auart4-4pins@0 {
++					reg = <0>;
++					fsl,pinmux-ids = <
++						MX28_PAD_SAIF0_BITCLK__AUART4_RX
++						MX28_PAD_SAIF0_SDATA0__AUART4_TX
++						MX28_PAD_SAIF0_MCLK__AUART4_CTS
++						MX28_PAD_SAIF0_LRCLK__AUART4_RTS
++					>;
++					fsl,drive-strength = <MXS_DRIVE_4mA>;
++					fsl,voltage = <MXS_VOLTAGE_HIGH>;
++					fsl,pull-up = <MXS_PULL_DISABLE>;
++				};
++
++
+ 				auart4_2pins_a: auart4@0 {
+ 					reg = <0>;
+ 					fsl,pinmux-ids = <
+-- 
+2.34.1
+

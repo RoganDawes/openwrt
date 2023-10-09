@@ -1,0 +1,47 @@
+From 7c545db869b36235f978663834fe5b735c10d5d7 Mon Sep 17 00:00:00 2001
+From: Fabio Estevam <festevam@gmail.com>
+Date: Tue, 19 Sep 2023 21:22:51 -0300
+Subject: [PATCH 15/18] ARM: dts: imx28-wink-hub-v1: Rename the LEDs after
+ their colors
+
+To make it clearer, Rename the LEDs after their colors.
+
+Signed-off-by: Fabio Estevam <festevam@gmail.com>
+---
+ arch/arm/boot/dts/imx28-wink-hub-v1.dts | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/arch/arm/boot/dts/imx28-wink-hub-v1.dts b/arch/arm/boot/dts/imx28-wink-hub-v1.dts
+index d4703b0e6108..2ba6fce033bd 100644
+--- a/arch/arm/boot/dts/imx28-wink-hub-v1.dts
++++ b/arch/arm/boot/dts/imx28-wink-hub-v1.dts
+@@ -27,20 +27,20 @@ reg_wifi: regulator-wifi {
+ 	pwmleds {
+ 		compatible = "pwm-leds";
+ 
+-		led-1 {
+-			label = "1";
++		led-red {
++			label = "red";
+ 			max-brightness = <255>;
+ 			pwms = <&pwm 0 500000>;
+ 		};
+ 
+-		led-2 {
+-			label = "2";
++		led-green {
++			label = "green";
+ 			max-brightness = <255>;
+ 			pwms = <&pwm 1 500000>;
+ 		};
+ 
+-		led-3 {
+-			label = "3";
++		led-blue {
++			label = "blue";
+ 			max-brightness = <255>;
+ 			pwms = <&pwm 3 500000>;
+ 		};
+-- 
+2.34.1
+

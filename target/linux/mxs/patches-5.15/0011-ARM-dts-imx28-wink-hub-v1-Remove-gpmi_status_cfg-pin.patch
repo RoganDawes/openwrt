@@ -1,0 +1,35 @@
+From c0f2f055aa83313b31dc7efa87271c0f251a0b09 Mon Sep 17 00:00:00 2001
+From: Fabio Estevam <festevam@gmail.com>
+Date: Tue, 19 Sep 2023 14:27:37 -0300
+Subject: [PATCH 11/18] ARM: dts: imx28-wink-hub-v1: Remove gpmi_status_cfg
+ pinctrl entry
+
+The pins from gpmi_status_cfg are already described in gpmi_pins_a.
+
+Remove the gpmi_status_cfg pinctrl entry to fix the following error:
+
+imx28-pinctrl 80018000.pinctrl: not freeing pin 24 (GPMI_RDN) as part of deactivating group gpmi-nand.0 - it is already used for some other setting
+imx28-pinctrl 80018000.pinctrl: not freeing pin 25 (GPMI_WRN) as part of deactivating group gpmi-nand.0 - it is already used for some other setting
+imx28-pinctrl 80018000.pinctrl: not freeing pin 28 (GPMI_RESETN) as part of deactivating group gpmi-nand.0 - it is already used for some other setting
+
+Signed-off-by: Fabio Estevam <festevam@gmail.com>
+---
+ arch/arm/boot/dts/imx28-wink-hub-v1.dts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/arm/boot/dts/imx28-wink-hub-v1.dts b/arch/arm/boot/dts/imx28-wink-hub-v1.dts
+index 1f95bd890e78..d4703b0e6108 100644
+--- a/arch/arm/boot/dts/imx28-wink-hub-v1.dts
++++ b/arch/arm/boot/dts/imx28-wink-hub-v1.dts
+@@ -87,7 +87,7 @@ &duart {
+ 
+ &gpmi {
+ 	pinctrl-names = "default";
+-	pinctrl-0 = <&gpmi_pins_a &gpmi_status_cfg &gpmi_pins_extra>;
++	pinctrl-0 = <&gpmi_pins_a &gpmi_pins_extra>;
+ 	status = "okay";
+ 
+ 	partition@0 {
+-- 
+2.34.1
+

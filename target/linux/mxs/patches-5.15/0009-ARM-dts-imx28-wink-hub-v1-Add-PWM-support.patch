@@ -1,0 +1,85 @@
+From 6d4cc45d7ac39e3d39f8480d1197ebaaf279a1cd Mon Sep 17 00:00:00 2001
+From: Fabio Estevam <festevam@gmail.com>
+Date: Mon, 18 Sep 2023 17:52:59 -0300
+Subject: [PATCH 09/18] ARM: dts: imx28-wink-hub-v1: Add PWM support
+
+PWM0, PWM1 and PWM3 controls the three LEDs.
+
+Add support for them.
+
+Signed-off-by: Fabio Estevam <festevam@gmail.com>
+---
+ arch/arm/boot/dts/imx28-wink-hub-v1.dts | 28 +++++++++++++++++++++++++
+ arch/arm/boot/dts/imx28.dtsi            | 10 +++++++++
+ 2 files changed, 38 insertions(+)
+
+diff --git a/arch/arm/boot/dts/imx28-wink-hub-v1.dts b/arch/arm/boot/dts/imx28-wink-hub-v1.dts
+index 7aa1b4f7a88b..1f95bd890e78 100644
+--- a/arch/arm/boot/dts/imx28-wink-hub-v1.dts
++++ b/arch/arm/boot/dts/imx28-wink-hub-v1.dts
+@@ -23,6 +23,28 @@ reg_wifi: regulator-wifi {
+ 		gpio = <&gpio1 13 GPIO_ACTIVE_HIGH>;
+ 		enable-active-high;
+ 	};
++
++	pwmleds {
++		compatible = "pwm-leds";
++
++		led-1 {
++			label = "1";
++			max-brightness = <255>;
++			pwms = <&pwm 0 500000>;
++		};
++
++		led-2 {
++			label = "2";
++			max-brightness = <255>;
++			pwms = <&pwm 1 500000>;
++		};
++
++		led-3 {
++			label = "3";
++			max-brightness = <255>;
++			pwms = <&pwm 3 500000>;
++		};
++	};
+ };
+ 
+ &auart0 {
+@@ -100,6 +122,12 @@ partition@3300000 {
+         };
+ };
+ 
++&pwm {
++	pinctrl-names = "default";
++	pinctrl-0 = <&pwm0_pins_a &pwm1_pins_a &pwm3_pins_a>;
++	status = "okay";
++};
++
+ &ssp0 {
+ 	compatible = "fsl,imx28-mmc";
+ 	pinctrl-names = "default";
+diff --git a/arch/arm/boot/dts/imx28.dtsi b/arch/arm/boot/dts/imx28.dtsi
+index 78d61e900dc7..b4e2c8ec055a 100644
+--- a/arch/arm/boot/dts/imx28.dtsi
++++ b/arch/arm/boot/dts/imx28.dtsi
+@@ -744,6 +744,16 @@ MX28_PAD_PWM0__PWM_0
+ 					fsl,pull-up = <MXS_PULL_DISABLE>;
+ 				};
+ 
++				pwm1_pins_a: pwm1@0 {
++					reg = <0>;
++					fsl,pinmux-ids = <
++						MX28_PAD_PWM1__PWM_1
++					>;
++					fsl,drive-strength = <MXS_DRIVE_4mA>;
++					fsl,voltage = <MXS_VOLTAGE_HIGH>;
++					fsl,pull-up = <MXS_PULL_DISABLE>;
++				};
++
+ 				pwm2_pins_a: pwm2@0 {
+ 					reg = <0>;
+ 					fsl,pinmux-ids = <
+-- 
+2.34.1
+

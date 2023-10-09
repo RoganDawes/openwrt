@@ -1,7 +1,7 @@
-From b5554f5f53076985795a716a5208f58c1242de2d Mon Sep 17 00:00:00 2001
+From 3a19c67b65c4c4602b0d9f606de4479b38033eef Mon Sep 17 00:00:00 2001
 From: Fabio Estevam <festevam@gmail.com>
-Date: Fri, 23 Jun 2023 09:11:49 -0300
-Subject: [PATCH 1/2] ARM: dts: imx28: Add alternate DUART pinmuxing
+Date: Mon, 26 Jun 2023 14:48:11 -0300
+Subject: [PATCH 01/18] ARM: dts: imx28: Add alternate DUART pinmuxing
 
 MX28_PAD_I2C0_SCL and MX28_PAD_I2C0_SDA can be used as DUART pins.
 
@@ -15,10 +15,10 @@ Signed-off-by: Fabio Estevam <festevam@gmail.com>
  1 file changed, 11 insertions(+)
 
 diff --git a/arch/arm/boot/dts/imx28.dtsi b/arch/arm/boot/dts/imx28.dtsi
-index 291917b13834..24cd60cf5d4b 100644
+index 130b4145af82..291917b13834 100644
 --- a/arch/arm/boot/dts/imx28.dtsi
 +++ b/arch/arm/boot/dts/imx28.dtsi
-@@ -250,6 +250,17 @@ MX28_PAD_I2C0_SDA__DUART_TX
+@@ -239,6 +239,17 @@ MX28_PAD_AUART0_RTS__DUART_TX
  					fsl,pull-up = <MXS_PULL_DISABLE>;
  				};
  
