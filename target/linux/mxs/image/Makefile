@@ -8,8 +8,6 @@ include $(INCLUDE_DIR)/image.mk
 FAT32_BLOCK_SIZE=1024
 FAT32_BLOCKS=$(shell echo $$(($(CONFIG_MXS_SD_BOOT_PARTSIZE)*1024*1024/$(FAT32_BLOCK_SIZE))))
 
-UBIFS_OPTS := -m 2048 -e 124KiB -c 4096
-
 KERNEL_LOADADDR:=0x40008000
 
 define Build/mxs-sdcard-ext4-ext4
@@ -79,37 +77,5 @@ define Device/olinuxino_micro
   IMAGE/sdcard.img.gz = mxs-sdcard-vfat-ext4 | append-metadata | gzip
 endef
 TARGET_DEVICES += olinuxino_micro
-
-define Device/wink_hub_v1
-  DEVICE_VENDOR := Wink
-  DEVICE_MODEL := Hub v1
-  DEVICE_PACKAGES := kmod-usb-chipidea2 kmod-brcmfmac kmod-mmc \
-	             cypress-firmware-4334-sdio ubi-utils wpad-basic-mbedtls \
-		     brcmfmac-firmware-4334-sdio cypress-nvram-4334-sdio
-  DEVICE_DTS := imx28-wink-hub-v1
-  CONFIG_TARGET_PER_DEVICE_ROOTFS := y
-  FEATURES += ramdisk nand
-#  DEVICE_DTC_FLAGS := --space 32768
-  IMAGE_SIZE := 27392k
-  IMAGES := kernel.bin sysupgrade.bin nand.ubi
-  KERNEL_NAME := zImage
-  KERNEL_SIZE := 4096k
-  KERNEL_LOADADDR := 0x40008000
-  # IMAGE/kernel.bin := kernel-bin | uImage none
-  # IMAGE/kernel.bin := kernel-bin | append-dtb | uImage none
-  IMAGE/sysupgrade.bin := sysupgrade-tar | append-metadata
-  PAGESIZE := 2048
-  BLOCKSIZE := 128k
-  IMAGE/nand.ubi := append-ubi
-  DEVICE_COMPAT_VERSION := 2.0
-endef
-TARGET_DEVICES += wink_hub_v1
-
-define Image/Build
-	$(call Image/Build/$(1),$(1))
-	$(call Image/Build/Profile/$(PROFILE),$(1),$(IMG_PREFIX)-$(PROFILE)-sdcard.img)
-	dd if=$(KDIR)/root.$(1) of=$(BIN_DIR)/$(IMG_PREFIX)-root.$(1) bs=128k conv=sync
-	$(call Image/Gzip,$(BIN_DIR)/$(IMG_PREFIX)-root.$(1))
-endef
 
 $(eval $(call BuildImage))

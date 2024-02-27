@@ -7,9 +7,9 @@ include $(TOPDIR)/rules.mk
 ARCH:=arm
 BOARD:=mxs
 BOARDNAME:=Freescale i.MX23/i.MX28
-FEATURES:=ext4 rtc usb usbgadget gpio nand ubifs ramdisk
+FEATURES:=ext4 rtc usb gpio
 CPU_TYPE:=arm926ej-s
-SUBTARGETS:=generic
+SUBTARGETS:=generic wink_hub_v1
 
 KERNEL_PATCHVER:=5.15
 KERNEL_TESTING_PATCHVER:=6.1
